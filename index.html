@@ -81,6 +81,7 @@ ior <!DOCTYPE html>
   <section id="news" aria-labelledby="news-h">
     <h2 id="news-h">News</h2>
     <ul class="news">
+      <li><time datetime="2026-12">Dec 2026</time><span>A second code fix merged into <a href="https://github.com/kubernetes-sigs/external-dns">external-dns</a>, a Kubernetes SIGs project: <a href="https://github.com/kubernetes-sigs/external-dns/pull/6771">#6771</a> makes the TXT registry rewrite the ownership record when <code>--txt-owner-id</code> changes and the DNS record itself does not, which closes issue #6671.</span></li>
       <li><time datetime="2026-11">Nov 2026</time><span>Published a measured test of Claude Sonnet 5.5 on Amazon Bedrock across 8 thinking and effort settings and 720 calls, with synthetic data only: the setting changed accuracy on one hard exact-search problem (75% to 100%) and only cost and speed on the rest: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/sonnet-55-effort-levels-720-real-calls-and-the-one-case-where-the-setting-changed-the-answer-5ag0">Sonnet 5.5 Effort Levels: 720 Real Calls</a>.</span></li>
       <li><time datetime="2026-11">Nov 2026</time><span>Completed technical reviews of two books for technical publishers: all 8 chapters of <em>Prompting Agentic AI</em> for Orange AVA, and 10 chapters plus two revised chapters of <em>The AI Test Automation Cookbook</em> for BPB Publications. Each chapter went back with annotated comments, a summary and a reviewer questionnaire.</span></li>
       <li><time datetime="2026-11">Nov 2026</time><span>Served as a reviewer for IIPEM 2026, the International Conference on Intelligent and Innovative Practices in Engineering and Management, held at Amity Global Institute, Singapore, on 26 November 2026. The organizing committee invited him to author and review for the next conference, ICIPTM 2027.</span></li>
@@ -123,6 +124,7 @@ ior <!DOCTYPE html>
     <p>Merged upstream contributions:</p>
     <ul class="list">
       <li><a href="https://github.com/kedacore/keda/pull/8226">KEDA #8226</a>, Metrics Server reports NotReady when its gRPC link to the operator is down. <span class="meta">CNCF Graduated · Go</span></li>
+      <li><a href="https://github.com/kubernetes-sigs/external-dns/pull/6771">external-dns #6771</a>, rewrites the TXT owner record when the owner ID changes. <span class="meta">Kubernetes SIGs · Go</span></li>
       <li><a href="https://github.com/kubernetes-sigs/external-dns/pull/6762">external-dns #6762</a>, validates Route53 geoproximity bias. <span class="meta">Kubernetes SIGs · Go</span></li>
       <li><a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4924">AWS Load Balancer Controller #4924</a>, logs security group authorize/revoke failures. <span class="meta">Kubernetes SIGs · Go</span></li>
       <li><a href="https://github.com/sustainable-computing-io/kepler/pull/2730">Kepler #2730</a>, keeps terminated workloads with GPU energy by ranking and filtering on CPU plus GPU energy. <span class="meta">CNCF Sandbox · Go</span></li>
