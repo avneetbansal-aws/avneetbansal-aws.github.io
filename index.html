@@ -36,9 +36,6 @@ ior <!DOCTYPE html>
     ul.list { padding-left: 1.1rem; margin: 0; }
     ul.list li { margin: 0 0 .7rem; }
     .meta { color: var(--muted); font-size: .9rem; }
-    .news { list-style: none; padding: 0; margin: 0; }
-    .news li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; margin-bottom: .55rem; }
-    .news time { color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: .85rem; padding-top: .15rem; }
     .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; margin: .5rem 0 0; }
     .chips li { background: var(--chip); border-radius: 999px; padding: .15rem .7rem;
       font: .8rem ui-sans-serif, system-ui, sans-serif; }
@@ -55,12 +52,15 @@ ior <!DOCTYPE html>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#news">News</a></li>
         <li><a href="#oss">Open source</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#talks">Talks</a></li>
+        <li><a href="#judging">Judging</a></li>
         <li><a href="#writing">Writing</a></li>
+        <li><a href="#memberships">Memberships</a></li>
         <li><a href="#awards">Awards</a></li>
+        <li><a href="#recognition">Press</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -71,49 +71,9 @@ ior <!DOCTYPE html>
     <p>I am a Senior Delivery Consultant at Amazon Web Services Professional Services, where I build cloud-native platforms and Generative AI systems for enterprise customers. My work sits where Kubernetes, infrastructure as code, and large language models meet production.</p>
     <p>Most recently I designed an agentic contract-intelligence platform on Amazon Bedrock AgentCore. It routes each extracted field to the right model at runtime, heals itself from human corrections, and cut per-document processing cost by about 75%. The platform received the CV-S3 2026 AI-Powered Automation Excellence Award.</p>
     <p>Before AWS, I spent over a decade in build, release, and DevOps engineering for media, entertainment, and automotive companies, and at Ygrene Energy Fund. I contribute upstream to CNCF and Kubernetes SIGs projects such as KEDA, Argo, Harbor, and external-dns.</p>
-    <p class="hint">Hint: what keeps a pod from receiving traffic it cannot serve? (9 letters)</p>
     <ul class="chips" aria-label="Certifications">
       <li>CKA</li><li>CKAD</li><li>CKS</li><li>AWS SA Professional</li><li>AWS DevOps Professional</li>
       <li>AWS GenAI Developer Professional</li><li>Terraform Associate</li><li>Prometheus PCA</li>
-    </ul>
-  </section>
-
-  <section id="news" aria-labelledby="news-h">
-    <h2 id="news-h">News</h2>
-    <ul class="news">
-      <li><time datetime="2026-12">Dec 2026</time><span>A dependency security update merged into <a href="https://github.com/argoproj/argo-rollouts">Argo Rollouts</a>, a CNCF Graduated project: <a href="https://github.com/argoproj/argo-rollouts/pull/5257">#5257</a> raises two indirect Go dependencies, golang.org/x/net and OpenTelemetry trace, to fix three CVEs reported in issue #5249. The maintainers also backported it to the 1.11 release branch.</span></li>
-      <li><time datetime="2026-12">Dec 2026</time><span>Served as a judge at the Fall 2026 Capstone Showcase of the Knight Foundation School of Computing and Information Sciences at Florida International University, on 4 December 2026. He evaluated three senior software teams online and gave them feedback on supply chain security, cloud deployment and reproducibility. FIU issued a Certificate of Service.</span></li>
-      <li><time datetime="2026-12">Dec 2026</time><span>A code fix merged into <a href="https://github.com/aws/aws-network-policy-agent">aws-network-policy-agent</a>, the agent that enforces Kubernetes network policies on Amazon EKS: <a href="https://github.com/aws/aws-network-policy-agent/pull/767">#767</a> keeps each ipBlock rule's except list paired with its own ports, so one rule's except no longer removes another rule's ports. It closes issue #743.</span></li>
-      <li><time datetime="2026-12">Dec 2026</time><span>A second code fix merged into <a href="https://github.com/kubernetes-sigs/external-dns">external-dns</a>, a Kubernetes SIGs project: <a href="https://github.com/kubernetes-sigs/external-dns/pull/6771">#6771</a> makes the TXT registry rewrite the ownership record when <code>--txt-owner-id</code> changes and the DNS record itself does not, which closes issue #6671.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published a measured test of Claude Sonnet 5.5 on Amazon Bedrock across 8 thinking and effort settings and 720 calls, with synthetic data only: the setting changed accuracy on one hard exact-search problem (75% to 100%) and only cost and speed on the rest: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/sonnet-55-effort-levels-720-real-calls-and-the-one-case-where-the-setting-changed-the-answer-5ag0">Sonnet 5.5 Effort Levels: 720 Real Calls</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Completed technical reviews of two books for technical publishers: all 8 chapters of <em>Prompting Agentic AI</em> for Orange AVA, and 10 chapters plus two revised chapters of <em>The AI Test Automation Cookbook</em> for BPB Publications. Each chapter went back with annotated comments, a summary and a reviewer questionnaire.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Served as a reviewer for IIPEM 2026, the International Conference on Intelligent and Innovative Practices in Engineering and Management, held at Amity Global Institute, Singapore, on 26 November 2026. The organizing committee invited him to author and review for the next conference, ICIPTM 2027.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Served as a reviewer for AIHC 2027, the International Conference on AI in Healthcare at Symbiosis Institute of Technology, Hyderabad, technically co-sponsored by IEEE Hyderabad Section. The reviews assessed the AI and machine learning methods in the submitted papers.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>A code fix merged into <a href="https://github.com/sustainable-computing-io/kepler">Kepler</a>, a CNCF Sandbox project that measures energy use of Kubernetes workloads: <a href="https://github.com/sustainable-computing-io/kepler/pull/2730">#2730</a> keeps terminated workloads that used a lot of GPU energy but little CPU energy, by applying the minimum-energy threshold and the eviction ranking to CPU plus GPU energy. It closed issue #2724.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>An AWS open-source sample for cost-aware document processing, <a href="https://github.com/aws-samples/sample-cost-aware-adaptive-idp-serverless">sample-cost-aware-adaptive-idp-serverless</a>, credits the layout-memory idea to my <a href="https://github.com/aws-samples/sample-textract-field-memory">textract-field-memory</a> library and thanks me for my contributions. The sample's engine is the authors' own implementation.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Gave a public research talk for the ASSERT research group at KTH Royal Institute of Technology, "Where approval gates belong when AI agents operate in CI/CD pipelines?", with about 47 attendees across <a href="https://www.meetup.com/kth-software-research-meetup/events/317366718/">Meetup</a> and <a href="https://luma.com/f0ldo16f">Luma</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Received an AWS Shout-Out for two architecture decisions on the contract-intelligence program: a prompt-registry proof of concept that showed it would hurt performance, and an early move to Claude Sonnet 5.5 and Haiku 5.5.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published a measured guide to AWS Lambda durable functions, from first deploy to production: the same five-minute workflow was billed 303 seconds on a normal function and 3.4 seconds as a durable function: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/lambda-durable-functions-from-first-deploy-to-production-setup-real-cost-and-the-replay-rule-2g9e">dev.to</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>A documentation fix merged into <a href="https://github.com/cert-manager/website">cert-manager</a>, a CNCF Graduated project: <a href="https://github.com/cert-manager/website/pull/2306">#2306</a> repairs a broken Route53 ServiceAccount link in two pages and fixes typos in five others.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>A documentation fix merged into <a href="https://github.com/sustainable-computing-io/kepler">Kepler</a>, a CNCF Sandbox project that measures energy use of Kubernetes workloads: <a href="https://github.com/sustainable-computing-io/kepler/pull/2731">#2731</a> corrects the status of one proposal in the enhancement proposal index and adds a missing GPU power monitoring proposal.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published a guide to which Amazon EKS best practice applies at each stage of the software lifecycle, with a quarterly drift checklist: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/eks-best-practices-across-the-sdlc-when-to-apply-them-and-how-to-catch-drift-4l4">EKS Best Practices Across the SDLC</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published a hands-on test of the new 90-minute timeout for AWS Lambda Managed Instances, with one continuous 20-minute invocation past the old 15-minute limit: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/i-ran-a-lambda-function-for-20-minutes-straight-inside-the-90-minute-managed-instances-timeout-12n5">dev.to</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>A fifth PR merged into the <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox">Amazon EKS Nitro sandbox samples</a>: <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/275">#275</a>, which makes 13 sample scripts stop with a clear message on the bash 3.2 that ships with macOS, fixes a BSD awk incompatibility, and corrects a setup script that reported a push as ready when nothing had been created.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>A fourth PR merged into the <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox">Amazon EKS Nitro sandbox samples</a>: <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/237">#237</a>, a documentation note on how a burst of warm pods can land on one node, written after measuring it on a test cluster to answer a question the maintainer had opened.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published an adoption guide for AWS Nitro Sandboxes on Amazon EKS, with startup, kernel and egress measurements from a test cluster: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/one-line-in-a-pod-spec-a-vm-underneath-a-practical-guide-to-aws-nitro-sandboxes-on-eks-2e13">One Line in a Pod Spec, a VM Underneath</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published textract-field-memory on <a href="https://pypi.org/project/textract-field-memory/">PyPI</a> and archived both libraries on Zenodo with DOIs: <a href="https://doi.org/10.5281/zenodo.24150042">textract-field-memory</a> and <a href="https://doi.org/10.5281/zenodo.24150044">prompt-correction-memory</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published a benchmark of Amazon Textract, Bedrock Data Automation and vision LLMs on invoice photos and a 6-page invoice: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/textract-vs-bedrock-data-automation-vs-vision-llms-on-invoice-photos-140-images-and-a-6-page-59n9">Textract vs BDA vs Vision LLMs on Invoice Photos</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>A third security-hardening PR merged into the <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox">Amazon EKS Nitro sandbox samples</a>: <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/215">#215</a>, which puts the brain pod of the brain-and-hands sample on a read-only root file system.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Two security-hardening PRs merged into the <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox">Amazon EKS Nitro sandbox samples</a>: <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/198">#198</a> and <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/200">#200</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published an opinion piece with a measurement of how many tokens the same text needs in 12 languages (1.57x English in Hindi and 6.67x in Amharic on the current OpenAI tokenizer): <a href="https://dev.to/avneet_bansal_a65b3f31fc4/who-decides-the-best-ai-and-who-gets-left-behind-ogl">Who Decides the Best AI, and Who Gets Left Behind?</a></span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published a migration study of Claude Sonnet 4.6 and 5.5 on Amazon Bedrock, with all numbers from fictional test data: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/moving-from-claude-sonnet-46-to-55-on-bedrock-what-broke-what-changed-and-what-it-cost-3164">Moving from Claude Sonnet 4.6 to 5.5 on Bedrock</a>.</span></li>
-      <li><time datetime="2026-11">Nov 2026</time><span>Published a benchmark of my two memory libraries against a plain LLM on Amazon Bedrock: <a href="https://dev.to/avneet_bansal_a65b3f31fc4/spatial-memory-vs-correction-memory-i-benchmarked-both-against-a-plain-llm-3c39">Spatial Memory vs Correction Memory</a>.</span></li>
-      <li><time datetime="2026-10">Oct 2026</time><span>Invited lecture at NIT Jalandhar on RAG and LLM deployment in enterprise environments.</span></li>
-      <li><time datetime="2026-10">Oct 2026</time><span>Merged fixes into <a href="https://github.com/kubernetes-sigs/external-dns/pull/6762">external-dns</a> and the <a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4924">AWS Load Balancer Controller</a>.</span></li>
-      <li><time datetime="2026-10">Oct 2026</time><span>Received the AWS Above &amp; Beyond Award for the contract-intelligence program.</span></li>
-      <li><time datetime="2026-10">Oct 2026</time><span>KEDA readiness-probe fix <a href="https://github.com/kedacore/keda/pull/8226">#8226</a> merged.</span></li>
-      <li><time datetime="2026">2026</time><span>Won the CV-S3 2026 AI-Powered Automation Excellence Award.</span></li>
-      <li><time datetime="2026-08">Aug 2026</time><span>Led a webinar on scaling GenAI workloads with Amazon EKS for 237 attendees.</span></li>
     </ul>
   </section>
 
@@ -124,7 +84,7 @@ ior <!DOCTYPE html>
       <li><a href="https://github.com/aws-samples/sample-textract-field-memory">textract-field-memory</a>, spatial memory for OCR pipelines that validates fields by position and skips LLM calls when layout confidence is high. Pure Python, zero dependencies. On <a href="https://pypi.org/project/textract-field-memory/">PyPI</a>, DOI <a href="https://doi.org/10.5281/zenodo.24150042">10.5281/zenodo.24150042</a>.</li>
       <li><a href="https://github.com/aws-samples/sample-prompt-correction-memory">prompt-correction-memory</a>, a correction memory that feeds human fixes back into later LLM extractions. DOI <a href="https://doi.org/10.5281/zenodo.24150044">10.5281/zenodo.24150044</a>.</li>
     </ul>
-    <p>Merged upstream contributions:</p>
+    <p>Merged upstream contributions: 16 pull requests merged into independent open-source projects, as of 7 Dec 2026. Selected:</p>
     <ul class="list">
       <li><a href="https://github.com/kedacore/keda/pull/8226">KEDA #8226</a>, Metrics Server reports NotReady when its gRPC link to the operator is down. <span class="meta">CNCF Graduated · Go</span></li>
       <li><a href="https://github.com/kubernetes-sigs/external-dns/pull/6771">external-dns #6771</a>, rewrites the TXT owner record when the owner ID changes. <span class="meta">Kubernetes SIGs · Go</span></li>
@@ -133,10 +93,20 @@ ior <!DOCTYPE html>
       <li><a href="https://github.com/sustainable-computing-io/kepler/pull/2730">Kepler #2730</a>, keeps terminated workloads with GPU energy by ranking and filtering on CPU plus GPU energy. <span class="meta">CNCF Sandbox · Go</span></li>
       <li><a href="https://github.com/argoproj/argo-rollouts/pull/5257">Argo Rollouts #5257</a>, raises indirect Go dependencies to fix three CVEs, backported to release 1.11. <span class="meta">CNCF Graduated · Go modules</span></li>
       <li><a href="https://github.com/ansible-collections/amazon.aws/pull/3110">amazon.aws #3110</a>, fixes the ec2_spot_instance IPv6 suboption. <span class="meta">Ansible · Python</span></li>
-      <li><a href="https://github.com/aws/bedrock-agentcore-sdk-python/pull/682">bedrock-agentcore-sdk-python #682</a>, passes the boto3 session through to MemoryClient. <span class="meta">AWS · Python</span></li>
-      <li><a href="https://github.com/aws/aws-network-policy-agent/pull/767">aws-network-policy-agent #767</a>, scopes each ipBlock except list to the rule that declared it. <span class="meta">AWS · Go</span></li>
-      <li>EKS Nitro sandbox samples <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/198">#198</a>, <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/200">#200</a> and <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/215">#215</a>, security hardening of the KEDA warm-pool exporter, the Docker and BuildKit build daemons and the brain-and-hands brain pod, tested on EKS Auto Mode, <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/237">#237</a>, a documentation note on how warm pods pack onto a node, based on measurements on the same kind of cluster, and <a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/275">#275</a>, a fix that makes 13 sample scripts fail with a clear message on macOS bash 3.2 and corrects a ready flag in the ECR setup script. <span class="meta">AWS · Kubernetes</span></li>
-      <li class="meta">Documentation fixes in <a href="https://github.com/kedacore/keda-docs/pull/1884">KEDA</a>, <a href="https://github.com/argoproj/argo-rollouts/pull/5064">Argo Rollouts</a>, <a href="https://github.com/goharbor/website/pull/771">Harbor</a>, <a href="https://github.com/vmware-tanzu/velero/pull/10590">Velero</a>, <a href="https://github.com/cert-manager/website/pull/2306">cert-manager</a>, <a href="https://github.com/sustainable-computing-io/kepler/pull/2731">Kepler</a>, <a href="https://github.com/terraform-aws-modules/terraform-aws-eks/pull/3753">terraform-aws-eks</a>, <a href="https://github.com/aws-controllers-k8s/docs/pull/87">ACK</a>, and the <a href="https://github.com/aws/aws-eks-best-practices/pull/770">EKS Best Practices Guide</a>.</li>
+      <li class="meta">Documentation fixes in <a href="https://github.com/kedacore/keda-docs/pull/1884">KEDA</a>, <a href="https://github.com/argoproj/argo-rollouts/pull/5064">Argo Rollouts</a>, <a href="https://github.com/goharbor/website/pull/771">Harbor</a>, <a href="https://github.com/velero-io/velero/pull/10590">Velero</a>, <a href="https://github.com/cert-manager/website/pull/2306">cert-manager</a>, <a href="https://github.com/sustainable-computing-io/kepler/pull/2731">Kepler</a>, and <a href="https://github.com/terraform-aws-modules/terraform-aws-eks/pull/3753">terraform-aws-eks</a>.</li>
+    </ul>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Selected projects</h2>
+    <p>Customer names are withheld.</p>
+    <ul class="list">
+      <li><strong>Intelligent contract processing platform</strong>, an Amazon Bedrock AgentCore multi-agent system with self-healing extraction, for a Fortune 100 oil and gas customer (2024 to present). Measured results: per-document cost down 75% ($7.50 to $1.83), 81% of failures self-healed (27 of 33), end-to-end reliability from 50% to 100%.</li>
+      <li><strong>Document intelligence and compliance platform</strong>, a serverless, event-driven generative AI platform running 8 use cases from 17 CloudFormation templates, for a North American energy company (2024). Shown at the 2024 AWS Energy Symposium.</li>
+      <li><strong>Amazon Bedrock security and service-suitability architecture</strong>, a blueprint that let a Fortune 100 oil and gas customer approve Amazon Bedrock for production use (Nov to Dec 2024).</li>
+      <li><strong>OSDU platform deployment pipeline</strong>, multi-version Kubernetes automation for a global energy major (2023 to 2024).</li>
+      <li><strong>Hub-and-spoke DNS automation</strong> across an AWS Organization, using event-driven cross-account IP tracking and AWS Config Aggregator (2023).</li>
+      <li><strong>One-click WebSphere provisioning pipeline</strong>, a high-availability cluster from one trigger, cutting provisioning from weeks to under 3 hours, for a Fortune 500 media and theme-parks customer (2018).</li>
     </ul>
   </section>
 
@@ -152,17 +122,33 @@ ior <!DOCTYPE html>
       <li><a href="https://www.iqrjournals.com/2025/12/infrastructure-as-code-at-scale.html">Infrastructure as Code at Scale</a> <span class="meta">IQR Journals, 2025</span></li>
       <li><a href="https://www.iqrjournals.com/2025/09/llm-orchestrated-microservices.html">LLM-Orchestrated Microservices</a> <span class="meta">IQR Journals, 2025</span></li>
     </ul>
+    <p class="meta">Cited by other researchers: "Event-Driven Autoscaling with KEDA and Karpenter" is cited in <a href="https://www.researchgate.net/publication/418873439_Cost_and_Capacity_Management_for_Elastic_Cloud_Workloads_in_Freight_Booking_Platforms_Seasonal_Demand_Modelling_Autoscaling_Policy_Design_and_Resource_Sizing_Trade-Offs">an article in the International Journal of Leading Research Publication</a> (Oct 2026), and "Retrieval-Augmented Generation at Enterprise Scale" has one citation on ResearchGate.</p>
     <p class="meta">Full list on <a href="https://scholar.google.com/citations?user=cK7eLLoAAAAJ&amp;hl=en">Google Scholar</a>.</p>
   </section>
 
   <section id="talks" aria-labelledby="talks-h">
     <h2 id="talks-h">Talks</h2>
     <ul class="list">
-      <li><a href="https://www.meetup.com/kth-software-research-meetup/events/317366718/">Where approval gates belong when AI agents operate in CI/CD pipelines?</a> <span class="meta">Research talk, KTH Royal Institute of Technology (ASSERT), Nov 2026</span></li>
-      <li>Generative AI on the Cloud: RAG and LLM Deployment in Enterprise Environments <span class="meta">Invited lecture, NIT Jalandhar, Oct 2026</span></li>
-      <li><a href="https://www.linkedin.com/posts/avneet-bansal-4402231b_aws-cloudcomputing-handsonworkshop-share-7480819239529144320-ajNT">Building and Scaling GenAI Workloads with Amazon EKS</a> <span class="meta">AWS webinar, Aug 2026, 237 attendees</span></li>
-      <li><a href="https://www.meetup.com/orlandoaws/events/315286785/">Orlando AWS User Group</a> <span class="meta">Jul 2026</span></li>
-      <li>Amazon EKS Auto Mode workshop <span class="meta">Jul 2026</span></li>
+      <li><a href="https://www.meetup.com/kth-software-research-meetup/events/317366718/">Where approval gates belong when AI agents operate in CI/CD pipelines?</a> <span class="meta">Research talk, KTH Royal Institute of Technology (ASSERT), Nov 2026, about 47 attendees</span></li>
+      <li><a href="https://coderlegion.com/35270/cloud-engineering-production-avneet-bansals-developer-journey-coderlegion-developer">From Cloud Engineering to Production AI: Developer Spotlight</a> <span class="meta">22-minute video interview, CoderLegion, Nov 2026</span></li>
+      <li>Generative AI on the Cloud: RAG and LLM Deployment in Enterprise Environments <span class="meta">Invited lecture, NIT Jalandhar, 30 Oct 2026</span></li>
+      <li>Scaling Enterprise RAG with Structure-Aware Retrieval <span class="meta">Day of Data Orlando, 17 Oct 2026</span></li>
+      <li>Closing the Learning Loop: Human-in-the-Loop Active Learning for Self-Improving Enterprise AI Pipelines <span class="meta">Invited talk, IEEE 5th World Conference on Applied Intelligence and Computing (AIC), 2026</span></li>
+      <li><a href="https://www.linkedin.com/posts/avneet-bansal-4402231b_aws-cloudcomputing-handsonworkshop-share-7480819239529144320-ajNT">Building and Scaling GenAI Workloads with Amazon EKS</a> <span class="meta">AWS webinar, 11 Aug 2026, 237 attendees</span></li>
+      <li><a href="https://www.meetup.com/orlandoaws/events/315286785/">Engineering AI Agents That Actually Work in Production</a> <span class="meta">Orlando AWS User Group, 29 Jul 2026, 57 attendees</span></li>
+      <li>Simplify Kubernetes: Get Hands On with Amazon EKS Auto Mode <span class="meta">AWS workshop, 13 Jul 2026, 47 attendees</span></li>
+      <li>Amazon Quick Immersion Day on QuickSight <span class="meta">AWS workshop, 8 Jul 2026</span></li>
+    </ul>
+  </section>
+
+  <section id="judging" aria-labelledby="judging-h">
+    <h2 id="judging-h">Judging and review</h2>
+    <p>Conference peer review, book technical review and project judging.</p>
+    <ul class="list">
+      <li>Judge, Fall 2026 Capstone Showcase, Knight Foundation School of Computing and Information Sciences, Florida International University <span class="meta">4 Dec 2026, three senior software teams, online</span></li>
+      <li>Technical reviewer, <em>The AI Test Automation Cookbook</em>, BPB Publications <span class="meta">10 chapters and 2 revised chapters, Oct to Nov 2026</span></li>
+      <li>Technical reviewer, <em>Prompting Agentic AI</em>, Orange AVA <span class="meta">All 8 chapters, 2026</span></li>
+      <li>Conference peer reviewer, with a certificate from each organizer: IIPEM 2026 (Amity Global Institute, Singapore, 26 Nov 2026), IEEE NIGERCON 2026 (5 to 6 Nov 2026), TEMSMET 2026 (IEEE, 29 to 31 Oct 2026), IICAIET 2026 (IEEE, Universiti Malaysia Sabah, 9 to 11 Sep 2026), NACDC 2026 (10 to 12 Aug 2026), ETCC 2026 (PES University EC Campus, Bangalore, 30 to 31 Jul 2026)</li>
     </ul>
   </section>
 
@@ -193,6 +179,14 @@ ior <!DOCTYPE html>
     <p class="meta">The 20 posts above are on <a href="https://coderlegion.com/user/Avneet">CoderLegion</a>, with 2,130 views, 40 reactions and 23 comments in total as of Dec 2026. All 21 articles are on <a href="https://dev.to/avneet_bansal_a65b3f31fc4">dev.to</a>, and some are also on <a href="https://medium.com/@avneetbansal9815">Medium</a>.</p>
   </section>
 
+  <section id="memberships" aria-labelledby="memberships-h">
+    <h2 id="memberships-h">Memberships</h2>
+    <ul class="list">
+      <li>Fellow (FIAP), Institution of Analysts and Programmers <span class="meta">Admitted after interview, Oct 2026</span></li>
+      <li>Full Member, Sigma Xi, The Scientific Research Honor Society <span class="meta">Elected 2026</span></li>
+    </ul>
+  </section>
+
   <section id="awards" aria-labelledby="awards-h">
     <h2 id="awards-h">Awards</h2>
     <ul class="list">
@@ -200,6 +194,14 @@ ior <!DOCTYPE html>
       <li>AWS Above &amp; Beyond Award <span class="meta">2026</span></li>
       <li>AWS Shout-Out: Are Right, A Lot; Have Backbone, Disagree and Commit <span class="meta">2026</span></li>
       <li>AWS Customer Obsession Award <span class="meta">2023</span></li>
+    </ul>
+  </section>
+
+  <section id="recognition" aria-labelledby="recognition-h">
+    <h2 id="recognition-h">In the press</h2>
+    <ul class="list">
+      <li><a href="https://coderlegion.com/35457/developer-weekly-briefing-november-20-2026">CoderLegion Developer Weekly Briefing, 20 Nov 2026</a>, profiling my testing method and three findings from my articles <span class="meta">CoderLegion</span></li>
+      <li><a href="https://www.itechguides.com/llm-document-extraction-costs-what-it-takes-to-cut-spend-without-losing-accuracy/">LLM Document Extraction Costs: What It Takes to Cut Spend Without Losing Accuracy</a>, an article built on my cost-reduction figures, naming me four times <span class="meta">iTechGuides, 12 Oct 2026</span></li>
     </ul>
   </section>
 
