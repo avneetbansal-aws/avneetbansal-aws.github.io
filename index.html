@@ -41,28 +41,26 @@
       font: .8rem ui-sans-serif, system-ui, sans-serif; }
     .hint { color: var(--muted); font-style: italic; }
     footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+    nav a[aria-current="page"] { color: var(--fg); border-bottom-color: currentColor; }
+    .explore { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+    .explore li { border: 1px solid var(--rule); border-radius: 8px; padding: .8rem 1rem; }
+    .explore a { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; }
+    .explore span { display: block; color: var(--muted); font-size: .92rem; margin-top: .2rem; }
+    .contact-line { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: ui-sans-serif, system-ui, sans-serif; font-size: .9rem; }
   </style>
 </head>
 <body>
+<script>
+(function(){var m={oss:'open-source.html',publications:'writing.html',talks:'writing.html',writing:'writing.html',judging:'recognition.html',memberships:'recognition.html',awards:'recognition.html',recognition:'recognition.html'};
+var h=location.hash.slice(1);if(m[h]){location.replace(m[h]+'#'+h);}})();
+</script>
 <a class="skip" href="#content">Skip to content</a>
 <main id="content">
   <header>
     <h1>Avneet Bansal</h1>
     <p class="role">Senior Delivery Consultant, AWS Professional Services · Orlando, Florida</p>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#oss">Open source</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#talks">Talks</a></li>
-        <li><a href="#judging">Judging</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#memberships">Memberships</a></li>
-        <li><a href="#awards">Awards</a></li>
-        <li><a href="#recognition">Press</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+    <nav aria-label="Site">
+      <ul><li><a href="./" aria-current="page">Home</a></li><li><a href="open-source.html">Open source</a></li><li><a href="writing.html">Writing and talks</a></li><li><a href="recognition.html">Recognition</a></li></ul>
     </nav>
   </header>
 
@@ -76,53 +74,6 @@
       <li>AWS GenAI Developer Professional</li><li>Terraform Associate</li><li>Prometheus PCA</li>
     </ul>
   </section>
-
-  <section id="oss" aria-labelledby="oss-h">
-    <h2 id="oss-h">Open source</h2>
-    <p>Libraries and agent skills I authored:</p>
-    <ul class="list">
-      <li><a href="https://github.com/aws-samples/sample-textract-field-memory">textract-field-memory</a>, spatial memory for OCR pipelines that validates fields by position and skips LLM calls when layout confidence is high. Pure Python, zero dependencies. On <a href="https://pypi.org/project/textract-field-memory/">PyPI</a>, DOI <a href="https://doi.org/10.5281/zenodo.24150042">10.5281/zenodo.24150042</a>.</li>
-      <li><a href="https://github.com/aws-samples/sample-prompt-correction-memory">prompt-correction-memory</a>, a correction memory that feeds human fixes back into later LLM extractions. DOI <a href="https://doi.org/10.5281/zenodo.24150044">10.5281/zenodo.24150044</a>.</li>
-      <li><a href="https://github.com/avneetbansal-aws/kwait">kwait</a>, a command-line tool that waits for a Kubernetes resource to be ready and says why when it is not. Version 0.2.4, early stage. Two outside developers contributed fixes for native sidecars (<a href="https://github.com/avneetbansal-aws/kwait/pull/51">PR #51</a>, merged 17 Dec 2026, and <a href="https://github.com/avneetbansal-aws/kwait/pull/53">PR #53</a>, merged 18 Dec 2026), and the tool is listed in <a href="https://github.com/vilaca/awesome-k8s-tools">awesome-k8s-tools</a>.</li>
-      <li>Two Agent Skills for the CNCF TAG Developer Experience contributor skills kit (<a href="https://github.com/cncf/toc/issues/2055">cncf/toc #2055</a>), both merged on 17 Dec 2026 by maintainer Sean McGinnis: <a href="https://github.com/stmcginnis/cncf-skills/pull/1">cncf-review-loop</a>, which guides a coding agent through review and merge of a pull request in any CNCF project, with safety rules for untrusted issue and PR text, and <a href="https://github.com/stmcginnis/cncf-skills/pull/2">cncf-contributing</a>, the ground rules for starting work in a CNCF project.</li>
-    </ul>
-    <p>Merged upstream contributions: 29 pull requests merged into open-source projects as of 26 Dec 2026. 17 are in independent projects and 12 in AWS-owned projects.</p>
-    <ul class="list">
-      <li><a href="https://github.com/kedacore/keda/pull/8226">KEDA #8226</a>, Metrics Server reports NotReady when its gRPC link to the operator is down. Issue: the Metrics Server stayed Ready while the link was down, so HPA requests kept going to a replica that failed every call.<br>Fix: a readiness check on the gRPC connection state removes that replica from the APIService endpoints. <span class="meta">CNCF Graduated · Go</span></li>
-      <li><a href="https://github.com/kubernetes-sigs/external-dns/pull/7007">external-dns #7007</a>, rejects --migrate-from-txt-owner when it equals --txt-owner-id. Issue: the same value in both flags started without error even though there was nothing to migrate, and the migration checks stayed on.<br>Fix: the configuration validation now fails at startup with an error that names the flag, with unit tests and a documented upgrade step. <span class="meta">Kubernetes SIGs · Go · breaking change</span></li>
-      <li><a href="https://github.com/kubernetes-sigs/external-dns/pull/6771">external-dns #6771</a>, rewrites the TXT owner record when the owner ID changes. Issue: changing the owner ID did not update the TXT owner record when the data record was otherwise identical.<br>Fix: the registry now sets the force-update marker after rewriting the owner label, and the dead owner-ID code was removed. <span class="meta">Kubernetes SIGs · Go</span></li>
-      <li><a href="https://github.com/kubernetes-sigs/external-dns/pull/6762">external-dns #6762</a>, validates Route53 geoproximity bias. Issue: the bias annotation was never checked against the range Route53 accepts.<br>Fix: values outside -99 to 99 now log a warning and are clamped to the nearest bound. <span class="meta">Kubernetes SIGs · Go</span></li>
-      <li><a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4924">AWS Load Balancer Controller #4924</a>, logs security group authorize/revoke failures. Issue: a failed authorize or revoke call left nothing in the controller logs, so the cause was visible only in CloudTrail.<br>Fix: the security group manager now logs these failures. <span class="meta">Kubernetes SIGs · Go</span></li>
-      <li><a href="https://github.com/sustainable-computing-io/kepler/pull/2730">Kepler #2730</a>, keeps terminated workloads with GPU energy by ranking and filtering on CPU plus GPU energy. Issue: a GPU job with little CPU energy fell under the 10 J threshold and its final GPU energy was never exported.<br>Fix: the keep and eviction checks now use CPU plus GPU energy. <span class="meta">CNCF Sandbox · Go</span></li>
-      <li><a href="https://github.com/argoproj/argo-events/pull/4297">Argo Events #4297</a>, adds an OpenShift kustomize component. Issue: the controller manifest pins a fixed user ID that OpenShift rejects, so installs needed the anyuid security context constraint (issue #1472).<br>Fix: an opt-in component removes the fixed user ID and keeps runAsNonRoot, and the installation guide shows how to use it. <span class="meta">CNCF Graduated · Kubernetes manifests</span></li>
-      <li><a href="https://github.com/argoproj/argo-rollouts/pull/5257">Argo Rollouts #5257</a>, raises indirect Go dependencies to fix three CVEs, backported to release 1.11. Issue: two indirect dependencies, golang.org/x/net and otel/trace, carried three CVEs that Dependabot does not raise.<br>Fix: both were bumped to patched versions. <span class="meta">CNCF Graduated · Go modules</span></li>
-      <li><a href="https://github.com/ansible-collections/amazon.aws/pull/3110">amazon.aws #3110</a>, fixes the ec2_spot_instance IPv6 suboption. Issue: the suboption was named ipv6address, which serializes to a key boto3 rejects, so every spot request with an IPv6 address failed.<br>Fix: the suboption is renamed ipv6_address. <span class="meta">Ansible · Python</span></li>
-      <li><a href="https://github.com/kedacore/keda-docs/pull/1884">KEDA docs #1884</a>. Issue: a broken OAuth2 link in the RabbitMQ scaler page, a copy-pasted "queue" description for the Azure Service Bus subscription name, and a contradictory "Optional" label on a required Prometheus TLS field.<br>Fix: corrected all three in versions 2.21 and 2.22. <span class="meta">Documentation</span></li>
-      <li><a href="https://github.com/kedacore/keda-docs/pull/1902">KEDA docs #1902</a>. Issue: the Elasticsearch scaler authentication note repeated the word "using".<br>Fix: removed the repeat in versions 2.21 and 2.22. <span class="meta">Documentation</span></li>
-      <li><a href="https://github.com/argoproj/argo-rollouts/pull/5064">Argo Rollouts docs #5064</a>. Issue: two pages linked to a controller-installation anchor that does not exist and returned a 404.<br>Fix: pointed both to the correct heading anchor. <span class="meta">Documentation</span></li>
-      <li><a href="https://github.com/goharbor/website/pull/771">Harbor docs #771</a>. Issue: table-of-contents links in docs/README.md pointed to paths that had moved or been renamed.<br>Fix: updated them to the current files. <span class="meta">Documentation</span></li>
-      <li><a href="https://github.com/velero-io/velero/pull/10590">Velero docs #10590</a>. Issue: several internal links and same-page anchors in the main docs were dead.<br>Fix: repointed each to the heading or file that exists. <span class="meta">Documentation</span></li>
-      <li><a href="https://github.com/cert-manager/website/pull/2306">cert-manager docs #2306</a>. Issue: the Route53 DNS01 page and AWS tutorial linked to a ServiceAccount anchor that does not exist, and several pages had doubled words.<br>Fix: corrected the anchor and the typos. <span class="meta">Documentation</span></li>
-      <li><a href="https://github.com/sustainable-computing-io/kepler/pull/2731">Kepler docs #2731</a>. Issue: the proposal index listed the wrong status for EP-001 and omitted EP-003, and the draft VM file reused the EP-003 number.<br>Fix: updated the index and removed the clashing number. <span class="meta">Documentation</span></li>
-      <li><a href="https://github.com/terraform-aws-modules/terraform-aws-eks/pull/3753">terraform-aws-eks docs #3753</a>. Issue: the FAQ and network connectivity docs still used variable names removed in v21, so users would set variables that no longer exist.<br>Fix: updated them to the current names. <span class="meta">Documentation</span></li>
-    </ul>
-    <p>AWS-owned projects:</p>
-    <ul class="list">
-      <li><a href="https://github.com/aws/aws-network-policy-agent/pull/767">Amazon VPC CNI network policy agent #767</a>, scopes ipBlock except lists to the rule that declared them. Issue: when two ipBlock rules mapped to the same CIDR, one rule's except list removed the other rule's ports, so port 443 was lost in the repro from the issue.<br>Fix: each rule keeps its own ports and except list, with a prefix-trie lookup, unit tests and benchmarks. Merged by a maintainer after review by three people. <span class="meta">AWS · Go</span></li>
-      <li><a href="https://github.com/aws/bedrock-agentcore-sdk-python/pull/682">Amazon Bedrock AgentCore SDK for Python #682</a>, passes the boto3 session to MemoryClient. Issue: the memory session manager built its MemoryClient without the resolved session, so a user-provided profile or credentials were ignored by that client.<br>Fix: the session is resolved first and passed in, with two unit tests. <span class="meta">AWS · Python</span></li>
-      <li><a href="https://github.com/awslabs/agentcore-samples/pull/2284">Amazon Bedrock AgentCore samples #2284</a>, adds the end-of-options separator before the prompt in the Kiro run.sh. Issue: a prompt that started with -- was read as a kiro-cli option, an argument injection when the prompt arrives over HTTP (issue #1649).<br>Fix: -- is passed before the prompt in the chat and default branches. Checked with a mock kiro-cli. <span class="meta">AWS Labs · Shell</span></li>
-      <li><a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/198">EKS Nitro sandbox sample #198</a>, clears four security scan baseline findings on the KEDA warm-pool exporter. Issue: the findings were set to expire on 31 Jan 2027.<br>Fix: a pod security context, a TCP liveness probe, and an explicit projected ServiceAccount token valid for one hour instead of the automatic 24-hour mount, tested on a live EKS cluster. <span class="meta">AWS Samples · Kubernetes manifests</span></li>
-      <li><a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/200">EKS Nitro sandbox sample #200</a>, clears nine baseline findings on the docker-builds manifests. Issue: the privileged dockerd and buildkitd containers had a writable root file system.<br>Fix: a read-only root file system with an emptyDir for each path found by starting without it, plus probes. The findings that stay are suppressed with measured reasons. <span class="meta">AWS Samples · Kubernetes manifests</span></li>
-      <li><a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/215">EKS Nitro sandbox sample #215</a>, clears five baseline findings on the brain-and-hands manifest. Issue: the findings were set to expire on 31 Jan 2027.<br>Fix: a read-only root file system with one /tmp emptyDir, each writable path proved by removing it, and an explicit one-hour ServiceAccount token. Three findings became permanent suppressions with stated reasons. <span class="meta">AWS Samples · Kubernetes manifests</span></li>
-      <li><a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/237">EKS Nitro sandbox sample #237</a>, notes that a burst of warm pods can land on one node. Issue: the maintainer asked in issue #212 why a burst packed onto one node.<br>Fix: two README notes backed by measurements on an EKS Auto Mode 1.36 cluster, agreed by the maintainer on the issue. <span class="meta">AWS Samples · Documentation</span></li>
-      <li><a href="https://github.com/aws-samples/sample-eks-nitro-sandbox/pull/275">EKS Nitro sandbox sample #275</a>, stops the sample scripts on bash 3.2 and BSD awk. Issue: the scripts were written on Linux and stopped part way on macOS, and one setup script reported a push as ready when nothing had been created (issue #201).<br>Fix: a shared bash version check in 13 scripts, the awk calls fixed, and the ready flag corrected. <span class="meta">AWS Samples · Shell</span></li>
-      <li><a href="https://github.com/awslabs/eks-node-viewer/pull/539">eks-node-viewer #539</a>, documents the IAM permissions the tool needs. Issue: issue #428 asked which permissions are required and had no answer.<br>Fix: a README section lists the two pricing actions the tool calls, a sample policy, and that --disable-pricing removes the need for AWS permissions. <span class="meta">AWS Labs · Documentation</span></li>
-      <li><a href="https://github.com/aws-controllers-k8s/docs/pull/87">AWS Controllers for Kubernetes docs #87</a>, documents the controller Prometheus metrics. Issue: the Monitoring and Metrics guide was a "Coming soon" stub.<br>Fix: ported the metrics guide to the current docs site at a maintainer's request, with the ack_ counters, controller-runtime metrics and PromQL examples, and checked with a docs build. <span class="meta">AWS · Documentation</span></li>
-      <li><a href="https://github.com/aws/aws-eks-best-practices/pull/770">EKS Best Practices Guide #770</a>, replaces an archived tool in the image-signing list. Issue: the list linked to the Notary repository, which its maintainers archived in 2025 (issue #693).<br>Fix: the entry now points to Notation, the maintained CNCF Notary Project tool. <span class="meta">AWS · Documentation</span></li>
-      <li><a href="https://github.com/aws/aws-eks-best-practices/pull/768">EKS Best Practices Guide #768</a>, fixes doubled words. Issue: six repeated words such as "the the" and "to to" in four guide files.<br>Fix: removed them, with no change to any recommendation. <span class="meta">AWS · Documentation</span></li>
-    </ul>
-  </section>
-
   <section id="projects" aria-labelledby="projects-h">
     <h2 id="projects-h">Selected projects</h2>
     <p>Customer names are withheld.</p>
@@ -139,105 +90,14 @@
       <li><strong>One-click WebSphere provisioning pipeline</strong>, a high-availability cluster from one trigger, cutting provisioning from weeks to under 3 hours, for a Fortune 500 media and theme-parks customer (2018).</li>
     </ul>
   </section>
-
-  <section id="publications" aria-labelledby="pub-h">
-    <h2 id="pub-h">Publications</h2>
-    <ul class="list">
-      <li><a href="https://cspub-ijcisim.org/index.php/ijcisim/article/view/3886">Event-Driven Autoscaling with KEDA and Karpenter</a> <span class="meta">IJCISIM, 2026</span><br>Shows how KEDA and Karpenter together cut cost and keep throughput elastic for cloud-native workloads.</li>
-      <li><a href="https://ijisae.org/index.php/IJISAE/article/view/8376">Human-in-the-Loop Active Learning</a> <span class="meta">IJISAE, 2026</span><br>Describes feeding human corrections back into enterprise AI pipelines for continuous model improvement.</li>
-      <li><a href="https://www.svedbergopen.com/index.php/ijaiml/article/view/413">Retrieval-Augmented Generation at Enterprise Scale</a> <span class="meta">IJAIML, 2026</span><br>Covers chunking strategies, vector index optimization and confidence-calibrated retrieval for mission-critical LLM applications.</li>
-      <li><a href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2606735">From DevOps to Autonomous Platforms</a> <span class="meta">JAAFR, 2026</span><br>Traces cloud engineering from legacy operations to autonomous platforms and introduces an automation maturity model.</li>
-      <li><a href="https://www.iqrjournals.com/2026/06/production-grade-kubernetes-on-aws-eks_02078032416.html">Production-Grade Kubernetes on AWS EKS</a> <span class="meta">IQR Journals, 2026</span><br>Sets out design patterns for security, scalability and cost on Amazon EKS.</li>
-      <li><a href="https://rjwave.org/ijedr/viewpaperforall.php?paper=IJEDR26A2855">Enterprise Cloud Transformation</a> <span class="meta">IJEDR, 2026</span><br>Draws lessons from large-scale enterprise cloud migration programs.</li>
-      <li><a href="https://www.iqrjournals.com/2025/12/infrastructure-as-code-at-scale.html">Infrastructure as Code at Scale</a> <span class="meta">IQR Journals, 2025</span><br>Covers Terraform-driven automation for multi-account cloud environments.</li>
-      <li><a href="https://www.iqrjournals.com/2025/09/llm-orchestrated-microservices.html">LLM-Orchestrated Microservices</a> <span class="meta">IQR Journals, 2025</span><br>Describes using large language models to reason about microservices on Kubernetes with the Istio service mesh.</li>
-    </ul>
-    <p class="meta">Cited by other researchers: "Event-Driven Autoscaling with KEDA and Karpenter" is cited in <a href="https://www.researchgate.net/publication/418873439_Cost_and_Capacity_Management_for_Elastic_Cloud_Workloads_in_Freight_Booking_Platforms_Seasonal_Demand_Modelling_Autoscaling_Policy_Design_and_Resource_Sizing_Trade-Offs">an article in the International Journal of Leading Research Publication</a> (Oct 2026), and "Retrieval-Augmented Generation at Enterprise Scale" has one citation on ResearchGate.</p>
-    <p class="meta">Full list on <a href="https://scholar.google.com/citations?user=cK7eLLoAAAAJ&amp;hl=en">Google Scholar</a>.</p>
-  </section>
-
-  <section id="talks" aria-labelledby="talks-h">
-    <h2 id="talks-h">Talks</h2>
-    <ul class="list">
-      <li><a href="https://www.eticonference.com/">Event-Driven Pod and Node Autoscaling on Amazon EKS: A Cost-Aware KEDA and Karpenter Pattern</a> <span class="meta">Key Talk, IEEE Engineering, Technology &amp; Innovation Conference (ETIC-2026), online, 12 Dec 2026</span><br>A 12-minute session on pairing KEDA pod scaling with Karpenter node scaling on Amazon EKS to control cost. <a href="https://winsopen.com/ojs/article/view/ETIC2026-10">Paper</a> in WINS Proceedings, Volume 2, pages 40-43, open access. It summarizes the pattern from the journal article listed under Publications.</li>
-      <li><a href="https://www.meetup.com/kth-software-research-meetup/events/317366718/">Where approval gates belong when AI agents operate in CI/CD pipelines?</a> <span class="meta">Research talk, KTH Royal Institute of Technology (ASSERT), Nov 2026, about 47 attendees</span><br>A research talk on where human approval gates belong when AI agents act in CI/CD pipelines.</li>
-      <li><a href="https://coderlegion.com/35270/cloud-engineering-production-avneet-bansals-developer-journey-coderlegion-developer">From Cloud Engineering to Production AI: Developer Spotlight</a> <span class="meta">22-minute video interview, CoderLegion, Nov 2026</span><br>A 22-minute interview on moving from build engineering to production AI, including a Bedrock model migration, RAG at scale and memory for LLM extraction.</li>
-      <li>Generative AI on the Cloud: RAG and LLM Deployment in Enterprise Environments <span class="meta">Invited lecture, NIT Jalandhar, 30 Oct 2026</span><br>A 75-minute lecture and Q&amp;A for B.Tech and M.Tech students on deploying RAG and LLM applications on the cloud.</li>
-      <li>Scaling Enterprise RAG with Structure-Aware Retrieval <span class="meta">Day of Data Orlando, 17 Oct 2026</span><br>A session on scaling enterprise RAG with retrieval that respects document structure.</li>
-      <li>Closing the Learning Loop: Human-in-the-Loop Active Learning for Self-Improving Enterprise AI Pipelines <span class="meta">Invited talk, IEEE 5th World Conference on Applied Intelligence and Computing (AIC), 2026</span><br>An invited talk on feeding human corrections back into enterprise AI pipelines so they improve over time.</li>
-      <li><a href="https://www.linkedin.com/posts/avneet-bansal-4402231b_aws-cloudcomputing-handsonworkshop-share-7480819239529144320-ajNT">Building and Scaling GenAI Workloads with Amazon EKS</a> <span class="meta">AWS webinar, 11 Aug 2026, 237 attendees</span><br>A public hands-on workshop on running GenAI workloads on Amazon EKS.</li>
-      <li><a href="https://www.meetup.com/orlandoaws/events/315286785/">Engineering AI Agents That Actually Work in Production</a> <span class="meta">Orlando AWS User Group, 29 Jul 2026, 57 attendees</span><br>A featured session on engineering AI agents for production use.</li>
-      <li>Simplify Kubernetes: Get Hands On with Amazon EKS Auto Mode <span class="meta">AWS workshop, 13 Jul 2026, 47 attendees</span><br>A public hands-on workshop on simplifying Kubernetes operations with EKS Auto Mode.</li>
-      <li>Amazon Quick Immersion Day on QuickSight <span class="meta">AWS workshop, 8 Jul 2026</span><br>A public hands-on analytics workshop on Amazon QuickSight.</li>
+  <section id="explore" aria-labelledby="explore-h">
+    <h2 id="explore-h">More</h2>
+    <ul class="explore">
+      <li><a href="open-source.html">Open source</a><span>Merged contributions to CNCF, Kubernetes SIGs and AWS projects, and the libraries and tools I wrote.</span></li>
+      <li><a href="writing.html">Writing and talks</a><span>Publications, conference talks and technical articles.</span></li>
+      <li><a href="recognition.html">Recognition</a><span>Judging and review, memberships, awards and press.</span></li>
     </ul>
   </section>
-
-  <section id="judging" aria-labelledby="judging-h">
-    <h2 id="judging-h">Judging and review</h2>
-    <p>Conference peer review, book technical review and project judging.</p>
-    <ul class="list">
-      <li>Judge, Fall 2026 Capstone Showcase, Knight Foundation School of Computing and Information Sciences, Florida International University <span class="meta">4 Dec 2026, three senior software teams, online</span></li>
-      <li>Technical reviewer, <em>The AI Test Automation Cookbook</em>, BPB Publications <span class="meta">10 chapters and 2 revised chapters, Oct to Nov 2026</span></li>
-      <li>Technical reviewer, <em>Prompting Agentic AI</em>, Orange AVA <span class="meta">All 8 chapters, 2026</span></li>
-      <li>Conference peer reviewer, with a certificate from each organizer: IIPEM 2026 (Amity Global Institute, Singapore, 26 Nov 2026), IEEE NIGERCON 2026 (5 to 6 Nov 2026), TEMSMET 2026 (IEEE, 29 to 31 Oct 2026), IICAIET 2026 (IEEE, Universiti Malaysia Sabah, 9 to 11 Sep 2026), NACDC 2026 (10 to 12 Aug 2026), ETCC 2026 (PES University EC Campus, Bangalore, 30 to 31 Jul 2026)</li>
-    </ul>
-  </section>
-
-  <section id="writing" aria-labelledby="writing-h">
-    <h2 id="writing-h">Writing</h2>
-    <ul class="list">
-      <li><a href="https://dev.to/avneet_bansal_a65b3f31fc4/kubectl-rollout-status-does-not-say-why-a-rollout-is-stuck-kwait-does-4iph">kubectl rollout status Does Not Say Why a Rollout Is Stuck. kwait Does.</a> (<a href="https://coderlegion.com/38318/kubectl-rollout-status-does-not-say-why-a-rollout-is-stuck-kwait-does">also on CoderLegion</a>)</li>
-      <li><a href="https://dev.to/avneet_bansal_a65b3f31fc4/who-can-drive-your-ci-agent-i-read-576-public-ai-agent-workflows-2d28">Who Can Drive Your CI Agent? I Read 576 Public AI-Agent Workflows</a> (<a href="https://coderlegion.com/39696/who-can-drive-your-ci-agent-i-read-576-public-ai-agent-workflows">also on CoderLegion</a>)</li>
-      <li><a href="https://coderlegion.com/36755/sonnet-5-effort-levels-720-real-calls-and-the-one-case-where-the-setting-changed-the-answer">Sonnet 5.5 Effort Levels: 720 Real Calls, and the One Case Where the Setting Changed the Answer</a></li>
-      <li><a href="https://coderlegion.com/35938/eks-best-practices-across-the-sdlc-when-to-apply-them-and-how-to-catch-drift">EKS Best Practices Across the SDLC: When to Apply Them and How to Catch Drift</a></li>
-      <li><a href="https://coderlegion.com/35466/lambda-durable-functions-from-first-deploy-production-setup-real-cost-and-the-replay-rule">Lambda Durable Functions from First Deploy to Production: Setup, Real Cost, and the Replay Rule</a></li>
-      <li><a href="https://coderlegion.com/35124/ran-lambda-function-for-20-minutes-straight-inside-the-minute-managed-instances-timeout">I Ran a Lambda Function for 20 Minutes Straight: Inside the 90-Minute Managed Instances Timeout</a></li>
-      <li><a href="https://coderlegion.com/34594/one-line-in-a-pod-spec-a-vm-underneath-a-practical-guide-to-aws-nitro-sandboxes-on-eks">One Line in a Pod Spec, a VM Underneath: A Practical Guide to AWS Nitro Sandboxes on EKS</a></li>
-      <li><a href="https://coderlegion.com/34578/moving-from-claude-sonnet-4-6-to-5-5-on-bedrock-what-broke-what-changed-and-what-it-cost">Moving from Claude Sonnet 4.6 to 5.5 on Bedrock: What Broke, What Changed, and What It Cost</a></li>
-      <li><a href="https://coderlegion.com/34113/textract-vs-bda-vs-vision-llms-on-invoice-photos-140-images-and-a-6-page-invoice-real-calls">Textract vs Bedrock Data Automation vs Vision LLMs on Invoice Photos: 140 Images and a 6-Page Invoice</a></li>
-      <li><a href="https://coderlegion.com/33705/spatial-memory-vs-correction-memory-i-benchmarked-both-against-a-plain-llm">Spatial Memory vs Correction Memory: I Benchmarked Both Against a Plain LLM</a></li>
-      <li><a href="https://coderlegion.com/33078/from-writing-the-spec-to-approving-it-what-ai-dlc-looks-like-on-a-real-build">From Writing the Spec to Approving It: What AI-DLC Looks Like on a Real Build</a></li>
-      <li><a href="https://coderlegion.com/32736/organization-wide-ec2-dns-automation-with-eventbridge-aws-config-aggregator-rule-account">Organization-Wide EC2 DNS Automation with EventBridge and AWS Config Aggregator: One Rule Per Account</a></li>
-      <li><a href="https://coderlegion.com/32018/kubernetes-security-is-three-problems-not-one-admission-identity-runtime">Kubernetes Security Is Three Problems, Not One: Admission, Identity, Runtime</a></li>
-      <li><a href="https://coderlegion.com/31889/a-field-guide-to-beating-amazon-bedrock-throttling">A Field Guide to Beating Amazon Bedrock Throttling</a></li>
-      <li><a href="https://coderlegion.com/31651/the-bottleneck-was-not-the-model-it-was-the-prompt-lookup">The Bottleneck Was Not the Model. It Was the Prompt Lookup.</a></li>
-      <li><a href="https://coderlegion.com/30765/the-gitops-bridge-keep-terraform-and-argocd-out-of-each-others-way">The GitOps Bridge: Keep Terraform and ArgoCD Out of Each Other's Way</a></li>
-      <li><a href="https://coderlegion.com/30764/your-readiness-probe-is-lying-to-you">Your Readiness Probe Is Lying to You</a></li>
-      <li><a href="https://coderlegion.com/30639/a-prompt-injection-firewall-for-aws-what-id-build-and-what-i-measured">A Prompt-Injection Firewall for AWS: What I Would Build, and What I Measured</a></li>
-      <li><a href="https://coderlegion.com/30620/your-llm-keeps-making-the-same-extraction-mistake-heres-how-to-make-it-learn">Your LLM Keeps Making the Same Extraction Mistake. Here Is How to Make It Learn.</a></li>
-      <li><a href="https://coderlegion.com/30619/llm-serving-on-kubernetes-in-2026-whats-solved-and-whats-still-open">LLM Serving on Kubernetes in 2026: What Is Solved and What Is Still Open</a></li>
-      <li><a href="https://coderlegion.com/30618/give-your-document-ocr-pipeline-a-memory">Give Your Document OCR Pipeline a Memory</a></li>
-      <li><a href="https://coderlegion.com/30616/cut-llm-document-extraction-cost-by-85-without-losing-accuracy">Cut LLM Document-Extraction Cost by 85% Without Losing Accuracy</a></li>
-    </ul>
-    <p class="meta">22 of the posts above are on <a href="https://coderlegion.com/user/Avneet">CoderLegion</a>. The first 20 had 2,130 views, 40 reactions and 23 comments in total as of 1 Dec 2026. All 23 articles are on <a href="https://dev.to/avneet_bansal_a65b3f31fc4">dev.to</a>, and some are also on <a href="https://medium.com/@avneetbansal9815">Medium</a>.</p>
-  </section>
-
-  <section id="memberships" aria-labelledby="memberships-h">
-    <h2 id="memberships-h">Memberships</h2>
-    <ul class="list">
-      <li>Fellow (FIAP), Institution of Analysts and Programmers <span class="meta">Admitted after interview, Oct 2026</span></li>
-      <li>Full Member, Sigma Xi, The Scientific Research Honor Society <span class="meta">Elected 2026</span></li>
-    </ul>
-  </section>
-
-  <section id="awards" aria-labelledby="awards-h">
-    <h2 id="awards-h">Awards</h2>
-    <ul class="list">
-      <li>CV-S3 2026 AI-Powered Automation Excellence Award <span class="meta">AI &amp; Advanced Technologies Awards</span></li>
-      <li>AWS Above &amp; Beyond Award <span class="meta">2026</span></li>
-      <li>AWS Shout-Out: Are Right, A Lot; Have Backbone, Disagree and Commit <span class="meta">2026</span></li>
-      <li>AWS Customer Obsession Award <span class="meta">2023</span></li>
-    </ul>
-  </section>
-
-  <section id="recognition" aria-labelledby="recognition-h">
-    <h2 id="recognition-h">In the press</h2>
-    <ul class="list">
-      <li><a href="https://coderlegion.com/35457/developer-weekly-briefing-november-20-2026">CoderLegion Developer Weekly Briefing, 20 Nov 2026</a>, profiling my testing method and three findings from my articles <span class="meta">CoderLegion</span></li>
-      <li><a href="https://www.itechguides.com/llm-document-extraction-costs-what-it-takes-to-cut-spend-without-losing-accuracy/">LLM Document Extraction Costs: What It Takes to Cut Spend Without Losing Accuracy</a>, an article built on my cost-reduction figures, naming me four times <span class="meta">iTechGuides, 12 Oct 2026</span></li>
-    </ul>
-  </section>
-
   <section id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Contact</h2>
     <p>Email: <a href="mailto:avneetbansal9815@gmail.com">avneetbansal9815@gmail.com</a><br>
@@ -246,7 +106,6 @@
        <a href="https://scholar.google.com/citations?user=cK7eLLoAAAAJ&amp;hl=en">Scholar</a> ·
        <a href="https://dev.to/avneet_bansal_a65b3f31fc4">dev.to</a></p>
   </section>
-
   <footer>Last updated December 2026.</footer>
 </main>
 </body>
